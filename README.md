@@ -24,7 +24,9 @@ make bench
 ```
 
 Exit status: 0 valid, 1 invalid, 2 usage or I/O failure. The CLI uses
-memory proportional to file size; the library itself uses constant extra space.
+a fixed 16 KiB read buffer and retains up to three bytes for a UTF-8 scalar
+crossing a chunk boundary. Pass `-` to read a pipe or standard input. The
+validator itself also uses constant extra space.
 
 ## Design
 

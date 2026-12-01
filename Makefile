@@ -10,8 +10,9 @@ utf8test: test.o utf8.o reference.o
 utf8bench: bench.o utf8.o reference.o
 	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 main.o test.o bench.o reference.o: utf8.h
-test: utf8test
+test: utf8test utf8check
 	./utf8test
+	sh test_cli.sh ./utf8check
 bench: utf8bench
 	./utf8bench
 clean:
